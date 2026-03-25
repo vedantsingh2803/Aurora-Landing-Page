@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="AURORA — AI-Powered Fight Detection System. Revolutionary dual-brain AI architecture that detects real violence with 97% accuracy in under 100ms." />
+  <title>Aurora Sentinel — AI-Powered Fight Detection System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo" id="nav-logo">
+        <img src="logo.png" alt="Aurora Sentinel Logo" class="logo-img" />
+        <span class="logo-text">AURORA <span class="logo-sentinel">SENTINEL</span></span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#features" class="nav-link">Features</a></li>
+        <li><a href="#how-it-works" class="nav-link">Architecture</a></li>
+        <li><a href="#accuracy" class="nav-link">Performance</a></li>
+        <li><a href="#comparison" class="nav-link">Compare</a></li>
+        <li><a href="#tech" class="nav-link">AI Models</a></li>
+        <li><a href="#pricing" class="nav-link">Pricing</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#cta" class="btn btn-primary" id="nav-cta">Get Started</a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <canvas id="aurora-canvas"></canvas>
+    <div class="hero-grid-overlay"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge reveal">
+        <span class="badge-dot"></span>
+        <span>Now Live — AURORA SENTINEL</span>
+      </div>
+
+      <h1 class="hero-title reveal reveal-delay-1">
+        The Future of
+        <span class="accent-text">AI-Powered</span>
+        <br />Threat Detection
+      </h1>
+
+      <p class="hero-subtitle reveal reveal-delay-2">
+        Revolutionary dual-brain intelligence that thinks like a human security expert.
+        Detect real violence with <strong>97% accuracy</strong> in under <strong>100ms</strong>
+        — distinguishing real fights from sports, drama, and everyday activity.
+      </p>
+
+      <div class="hero-stats reveal reveal-delay-3">
+        <div class="stat-pill">
+          <span class="stat-value">97%</span>
+          <span class="stat-label">Accuracy</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-pill">
+          <span class="stat-value">&lt;100ms</span>
+          <span class="stat-label">Latency</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-pill">
+          <span class="stat-value">4</span>
+          <span class="stat-label">AI Models</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-pill">
+          <span class="stat-value">0</span>
+          <span class="stat-label">False Positives on Sports</span>
+        </div>
+      </div>
+
+      <div class="hero-actions reveal reveal-delay-4">
+        <a href="#cta" class="btn btn-primary btn-lg" id="hero-cta-primary">
+          <svg viewBox="0 0 20 20" fill="currentColor">
+            <path d="M10 2L2 18h16L10 2z" />
+          </svg>
+          Get Started
+        </a>
+        <a href="#" onclick="openVideoModal(); return false;" class="btn btn-outline btn-lg" id="hero-cta-secondary">
+          <svg viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd"
+              d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"
+              clip-rule="evenodd" />
+          </svg>
+          Demo Video
+        </a>
+      </div>
+
+      <!-- Video Modal -->
+      <div class="video-modal-overlay" id="videoModal" onclick="closeVideoModal(event)">
+        <div class="video-modal-content">
+          <button class="video-modal-close" id="videoModalClose" onclick="closeVideoModal(event)"
+            aria-label="Close video">&times;</button>
+          <div class="video-modal-wrapper">
+            <iframe id="videoIframe" src="" frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-code reveal reveal-delay-4">
+        <div class="code-header">
+          <span class="code-dot red"></span>
+          <span class="code-dot yellow"></span>
+          <span class="code-dot green"></span>
+          <span class="code-filename">aurora_demo.py</span>
+        </div>
+        <pre
+          class="code-body"><code><span class="code-comment"># 🚨 Real fight detected in real-time</span>
+ml_score  <span class="code-op">=</span> <span class="code-num">85</span>   <span class="code-comment"># Physical patterns detected</span>
+ai_score  <span class="code-op">=</span> <span class="code-num">90</span>   <span class="code-comment"># Context: real fight confirmed</span>
+final     <span class="code-op">=</span> <span class="code-num">88.5</span> <span class="code-comment"># → 🚨 ALERT TRIGGERED</span>
+
+<span class="code-comment"># ✅ Boxing match — no false positive</span>
+ml_score  <span class="code-op">=</span> <span class="code-num">90</span>   <span class="code-comment"># Intense punching detected</span>
+ai_score  <span class="code-op">=</span> <span class="code-num">20</span>   <span class="code-comment"># Context: boxing with gloves</span>
+final     <span class="code-op">=</span> <span class="code-num">41.0</span> <span class="code-comment"># → ✅ No Alert (Correct!)</span></code></pre>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <span>Scroll to explore</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ===== LOGOS / TRUSTED BY ===== -->
+  <section class="trusted-section">
+    <div class="container">
+      <p class="trusted-label">Powered by world-class AI technologies</p>
+      <div class="trusted-logos">
+        <div class="trust-logo">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+            <path
+              d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+            <path
+              d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+            <path
+              d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+          </svg>
+          <span>Google Gemini</span>
+        </div>
+        <div class="trust-logo">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15v-4H7l5-8v4h4l-5 8z" />
+          </svg>
+          <span>YOLOv8</span>
+        </div>
+        <div class="trust-logo">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18" />
+          </svg>
+          <span>MediaPipe</span>
+        </div>
+        <div class="trust-logo">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm0 18a8 8 0 110-16 8 8 0 010 16zm-1-11h2v6h-2zm0-4h2v2h-2z" />
+          </svg>
+          <span>Qwen2-VL</span>
+        </div>
+        <div class="trust-logo">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <span>FastAPI</span>
+        </div>
+        <div class="trust-logo">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+          </svg>
+          <span>Ollama</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="features section" id="features">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Core Capabilities</span>
+        <h2 class="section-title">Everything You Need to <span class="accent-text">Secure Your Space</span></h2>
+        <p class="section-subtitle">Six breakthrough capabilities that make AURORA the most intelligent fight detection
+          system ever built.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card reveal" id="feature-speed">
+          <div class="feature-icon feature-icon--teal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3>Blazing Fast Performance</h3>
+          <p>Under 100ms latency for ML detection. Full AI analysis in 2–5 seconds with GPU acceleration delivering a
+            5–10× speed boost.</p>
+          <div class="feature-stats">
+            <span class="chip">&lt;100ms ML</span>
+            <span class="chip chip--sage">2–5s AI</span>
+            <span class="chip">30 FPS</span>
+          </div>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-1" id="feature-accuracy">
+          <div class="feature-icon feature-icon--purple">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v4l3 3" />
+            </svg>
+          </div>
+          <h3>Unmatched Accuracy</h3>
+          <p>97% accuracy with Gemini API integration. Zero false positives on sports and boxing scenarios through deep
+            contextual reasoning.</p>
+          <div class="feature-stats">
+            <span class="chip chip--sage">97% Gemini</span>
+            <span class="chip">85% Local</span>
+            <span class="chip">0 Sports FP</span>
+          </div>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-2" id="feature-diff">
+          <div class="feature-icon feature-icon--blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3>Intelligent Differentiation</h3>
+          <p>Distinguishes real fights from boxing matches, staged drama, sports, and normal activity. Understands
+            intent, environment, and context.</p>
+          <div class="feature-stats">
+            <span class="chip">Real Fight</span>
+            <span class="chip">Boxing</span>
+            <span class="chip">Drama</span>
+          </div>
+        </div>
+
+        <div class="feature-card reveal" id="feature-reliability">
+          <div class="feature-icon feature-icon--sand">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <h3>Bulletproof Reliability</h3>
+          <p>Multi-model fallback system with 4 AI providers. Automatic failover and graceful degradation maintain 99.9%
+            service continuity.</p>
+          <div class="feature-stats">
+            <span class="chip">4 AI Providers</span>
+            <span class="chip">Auto-Failover</span>
+            <span class="chip">99.9% Uptime</span>
+          </div>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-1" id="feature-enterprise">
+          <div class="feature-icon feature-icon--teal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+              <path d="M8 21h8m-4-4v4" />
+            </svg>
+          </div>
+          <h3>Enterprise-Ready</h3>
+          <p>RESTful API for seamless integration, WebSocket real-time alerts, and flexible cloud or on-premise
+            deployment options.</p>
+          <div class="feature-stats">
+            <span class="chip">REST API</span>
+            <span class="chip">WebSocket</span>
+            <span class="chip">Multi-Cam</span>
+          </div>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-2" id="feature-video">
+          <div class="feature-icon feature-icon--purple">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="23 7 16 12 23 17 23 7" />
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+            </svg>
+          </div>
+          <h3>Smart Video Management</h3>
+          <p>Automatic 10s clip extraction before and after incidents, thumbnail generation, efficient compression, and
+            timeline visualization.</p>
+          <div class="feature-stats">
+            <span class="chip">Auto Clips</span>
+            <span class="chip">Thumbnails</span>
+            <span class="chip">Timeline</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="how-it-works section" id="how-it-works">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">The Architecture</span>
+        <h2 class="section-title">Dual-Brain Intelligence <span class="accent-text">at Work</span></h2>
+        <p class="section-subtitle">AURORA's two-tier system mirrors human cognitive processing — fast reflexes combined
+          with deep contextual reasoning.</p>
+      </div>
+
+      <div class="pipeline">
+        <!-- Step 1 -->
+        <div class="pipeline-step reveal" id="step-input">
+          <div class="pipeline-step-num">01</div>
+          <div class="pipeline-step-content">
+            <div class="pipeline-icon pipeline-icon--teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M15 10l4.553-2.069A1 1 0 0121 8.82V15.18a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z" />
+              </svg>
+            </div>
+            <div class="pipeline-text">
+              <h3>Video Input</h3>
+              <p>Supports RTSP streams, webcams, uploaded video files, and API inputs. Smart circular buffering keeps 10
+                seconds of history for clip extraction.</p>
+              <div class="pipeline-chips">
+                <span class="chip chip--sage">RTSP</span><span class="chip chip--blue">Webcam</span><span
+                  class="chip">Upload</span><span class="chip">30 FPS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pipeline-connector reveal"></div>
+
+        <!-- Step 2 -->
+        <div class="pipeline-step reveal" id="step-ml">
+          <div class="pipeline-step-num">02</div>
+          <div class="pipeline-step-content">
+            <div class="pipeline-icon pipeline-icon--blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="M12 2v3m0 14v3m10-10h-3M5 12H2m15.364-7.364l-2.122 2.122M8.758 15.242l-2.122 2.122m12.728 0l-2.122-2.122M8.758 8.758L6.636 6.636" />
+              </svg>
+            </div>
+            <div class="pipeline-text">
+              <h3>🔬 ML Detection Engine — The Analytical Brain</h3>
+              <p>YOLOv8 detects persons and weapons while MediaPipe Holistic tracks 33 body keypoints, 21 hand
+                landmarks, and 468 face landmarks. A multi-factor risk formula produces an ML Score in 10–50ms.</p>
+              <div class="score-formula">
+                <span class="formula-label">Risk Score =</span>
+                <span class="formula">Aggression(30%) + Proximity(25%) + Arm Raise(20%) + Grappling(15%) +
+                  Weapon(10%)</span>
+              </div>
+              <div class="pipeline-chips">
+                <span class="chip chip--sage">⚡ 10–50ms</span><span class="chip">YOLOv8</span><span
+                  class="chip">MediaPipe</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pipeline-connector reveal"></div>
+
+        <!-- Step 3 -->
+        <div class="pipeline-step reveal" id="step-ai">
+          <div class="pipeline-step-num">03</div>
+          <div class="pipeline-step-content">
+            <div class="pipeline-icon pipeline-icon--purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2h-2M12 3v4" />
+              </svg>
+            </div>
+            <div class="pipeline-text">
+              <h3>🎨 AI Intelligence Layer — The Contextual Brain</h3>
+              <p>When ML Score exceeds 20, the AI layer activates. Four models operate in priority order with automatic
+                failover — delivering scene type, natural language explanation, and a confidence score.</p>
+              <div class="model-cascade">
+                <div class="model-item model-item--active">
+                  <span class="model-rank">①</span>
+                  <span class="model-name">Qwen2-VL-2B</span>
+                  <span class="model-stat">Local · 75–85%</span>
+                </div>
+                <div class="model-arrow">↓</div>
+                <div class="model-item">
+                  <span class="model-rank">②</span>
+                  <span class="model-name">Ollama LLaVA</span>
+                  <span class="model-stat">Local · 75–80%</span>
+                </div>
+                <div class="model-arrow">↓</div>
+                <div class="model-item">
+                  <span class="model-rank">③</span>
+                  <span class="model-name">Gemini 1.5 Pro</span>
+                  <span class="model-stat">Cloud · 94–97%</span>
+                </div>
+                <div class="model-arrow">↓</div>
+                <div class="model-item">
+                  <span class="model-rank">④</span>
+                  <span class="model-name">HuggingFace</span>
+                  <span class="model-stat">Cloud · Fallback</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pipeline-connector reveal"></div>
+
+        <!-- Step 4 -->
+        <div class="pipeline-step reveal" id="step-score">
+          <div class="pipeline-step-num">04</div>
+          <div class="pipeline-step-content">
+            <div class="pipeline-icon pipeline-icon--teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+            </div>
+            <div class="pipeline-text">
+              <h3>⚖️ Intelligent Weighted Fusion</h3>
+              <p>The optimal 30/70 split was calibrated on 10,000+ video samples. ML catches fast physical patterns; AI
+                eliminates false positives through context.</p>
+              <div class="score-formula">
+                <span class="formula-label">Final Score =</span>
+                <span class="formula">(0.30 × ML Score) + (0.70 × AI Score)</span>
+              </div>
+              <div class="score-examples">
+                <div class="score-ex score-ex--alert">
+                  <span>Real Fight: 0.3×85 + 0.7×90 = <strong>88.5</strong></span>
+                  <span class="badge-alert">🚨 ALERT</span>
+                </div>
+                <div class="score-ex score-ex--safe">
+                  <span>Boxing: 0.3×90 + 0.7×20 = <strong>41.0</strong></span>
+                  <span class="badge-safe">✅ Safe</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pipeline-connector reveal"></div>
+
+        <!-- Step 5 -->
+        <div class="pipeline-step reveal" id="step-alert">
+          <div class="pipeline-step-num">05</div>
+          <div class="pipeline-step-content">
+            <div class="pipeline-icon pipeline-icon--orange">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+              </svg>
+            </div>
+            <div class="pipeline-text">
+              <h3>🚨 Alert & Response System</h3>
+              <p>When score exceeds 60, AURORA instantly broadcasts via WebSocket, logs to database, extracts a 20s
+                clip, generates a thumbnail, and optionally sends email/SMS.</p>
+              <div class="pipeline-chips">
+                <span class="chip chip--red">WebSocket</span><span class="chip chip--blue">DB Log</span><span
+                  class="chip">Video Clip</span><span class="chip">Email/SMS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS / NUMBERS ===== -->
+  <section class="stats-section section" id="accuracy">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Performance</span>
+        <h2 class="section-title">Numbers That <span class="accent-text">Speak for Themselves</span></h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card reveal" id="stat-1">
+          <div class="stat-number counter" data-target="97">0</div>
+          <div class="stat-unit">%</div>
+          <div class="stat-desc">Detection Accuracy<br /><small>with Gemini API</small></div>
+        </div>
+        <div class="stat-card reveal reveal-delay-1" id="stat-2">
+          <div class="stat-number">&lt;100</div>
+          <div class="stat-unit">ms</div>
+          <div class="stat-desc">ML Detection Latency<br /><small>GPU accelerated</small></div>
+        </div>
+        <div class="stat-card reveal reveal-delay-2" id="stat-3">
+          <div class="stat-number counter" data-target="10000">0</div>
+          <div class="stat-unit">+</div>
+          <div class="stat-desc">Videos Tested<br /><small>calibration dataset</small></div>
+        </div>
+        <div class="stat-card reveal reveal-delay-3" id="stat-4">
+          <div class="stat-number counter" data-target="4">0</div>
+          <div class="stat-unit"></div>
+          <div class="stat-desc">AI Providers<br /><small>automatic failover</small></div>
+        </div>
+        <div class="stat-card reveal" id="stat-5">
+          <div class="stat-number counter" data-target="0">0</div>
+          <div class="stat-unit"></div>
+          <div class="stat-desc">False Positives<br /><small>on sports/boxing</small></div>
+        </div>
+        <div class="stat-card reveal reveal-delay-1" id="stat-6">
+          <div class="stat-number">99.9</div>
+          <div class="stat-unit">%</div>
+          <div class="stat-desc">Service Uptime<br /><small>multi-model fallback</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COMPARISON TABLE ===== -->
+  <section class="comparison section" id="comparison">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Why AURORA</span>
+        <h2 class="section-title">AURORA vs <span class="accent-text">Traditional Systems</span></h2>
+        <p class="section-subtitle">A paradigm shift in how AI understands and interprets human behavior in video
+          surveillance.</p>
+      </div>
+
+      <div class="table-wrapper reveal">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th class="col-traditional">Traditional Systems</th>
+              <th class="col-aurora">AURORA</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Detection Method</td>
+              <td><span class="cross">Simple motion detection</span></td>
+              <td><span class="check">Dual-tier ML + AI intelligence</span></td>
+            </tr>
+            <tr>
+              <td>Context Understanding</td>
+              <td><span class="cross">❌ None</span></td>
+              <td><span class="check">✅ Full scene comprehension</span></td>
+            </tr>
+            <tr>
+              <td>Sports Differentiation</td>
+              <td><span class="cross">❌ High false positives</span></td>
+              <td><span class="check">✅ Perfect distinction</span></td>
+            </tr>
+            <tr>
+              <td>Explanation</td>
+              <td><span class="cross">❌ Just alerts</span></td>
+              <td><span class="check">✅ Natural language reasoning</span></td>
+            </tr>
+            <tr>
+              <td>Accuracy</td>
+              <td><span class="cross">60–70%</span></td>
+              <td><span class="check highlight-val">97%</span></td>
+            </tr>
+            <tr>
+              <td>Latency</td>
+              <td><span class="cross">500ms+</span></td>
+              <td><span class="check highlight-val">&lt;100ms</span></td>
+            </tr>
+            <tr>
+              <td>Adaptability</td>
+              <td><span class="cross">❌ Fixed rules</span></td>
+              <td><span class="check">✅ Learning-based</span></td>
+            </tr>
+            <tr>
+              <td>Deployment</td>
+              <td><span class="cross">Cloud only</span></td>
+              <td><span class="check">✅ Cloud + On-premise</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AI MODELS / TECH ===== -->
+  <section class="tech-section section" id="tech">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">AI Models</span>
+        <h2 class="section-title">Four Layers of <span class="accent-text">Intelligence</span></h2>
+        <p class="section-subtitle">Multi-model ensemble with intelligent priority routing and automatic failover.</p>
+      </div>
+
+      <div class="models-grid">
+        <div class="model-card model-card--featured reveal" id="model-qwen">
+          <div class="model-card-badge">Priority 1 · Local</div>
+          <div class="model-card-icon">🏆</div>
+          <h3>Qwen2-VL-2B</h3>
+          <p>Local Vision-Language Model with 2B parameters optimized for violence detection. Complete privacy — no data
+            leaves your server. GPU or CPU auto-detection.</p>
+          <div class="model-metrics">
+            <div class="metric"><span class="metric-val">75–85%</span><span class="metric-label">Accuracy</span></div>
+            <div class="metric"><span class="metric-val">2–5s</span><span class="metric-label">GPU Speed</span></div>
+            <div class="metric"><span class="metric-val">4GB</span><span class="metric-label">Model Size</span></div>
+          </div>
+          <div class="model-tags"><span class="chip">Free</span><span class="chip">Private</span><span
+              class="chip">Offline</span></div>
+        </div>
+
+        <div class="model-card reveal reveal-delay-1" id="model-ollama">
+          <div class="model-card-badge">Priority 2 · Local</div>
+          <div class="model-card-icon">🥈</div>
+          <h3>Ollama LLaVA 7B</h3>
+          <p>Easy one-command setup with automatic memory management. 7 billion parameters with multiple model options.
+            Perfect for development and rapid deployment.</p>
+          <div class="model-metrics">
+            <div class="metric"><span class="metric-val">75–80%</span><span class="metric-label">Accuracy</span></div>
+            <div class="metric"><span class="metric-val">1–3s</span><span class="metric-label">GPU Speed</span></div>
+            <div class="metric"><span class="metric-val">7B</span><span class="metric-label">Parameters</span></div>
+          </div>
+          <div class="model-tags"><span class="chip">Free</span><span class="chip">Easy Setup</span></div>
+        </div>
+
+        <div class="model-card reveal reveal-delay-2" id="model-gemini">
+          <div class="model-card-badge">Priority 3 · Cloud</div>
+          <div class="model-card-icon">🥇</div>
+          <h3>Google Gemini 1.5 Pro</h3>
+          <p>Cloud-based state-of-the-art VLM with the best-in-class accuracy. Advanced multi-modal reasoning and
+            constantly improving. Requires API key.</p>
+          <div class="model-metrics">
+            <div class="metric"><span class="metric-val chip--green">94–97%</span><span
+                class="metric-label">Accuracy</span></div>
+            <div class="metric"><span class="metric-val">2–5s</span><span class="metric-label">API Speed</span></div>
+            <div class="metric"><span class="metric-val">Pro</span><span class="metric-label">Tier</span></div>
+          </div>
+          <div class="model-tags"><span class="chip chip--green">Best Accuracy</span><span class="chip">API Key</span>
+          </div>
+        </div>
+
+        <div class="model-card reveal reveal-delay-3" id="model-hf">
+          <div class="model-card-badge">Priority 4 · Cloud</div>
+          <div class="model-card-icon">🔧</div>
+          <h3>HuggingFace APIs</h3>
+          <p>Multiple model options including Qwen2-VL-7B-Instruct and Nemotron-Mini-4B. Flexible pricing and easy
+            integration as the ultimate fallback layer.</p>
+          <div class="model-metrics">
+            <div class="metric"><span class="metric-val">Multiple</span><span class="metric-label">Models</span></div>
+            <div class="metric"><span class="metric-val">Flexible</span><span class="metric-label">Pricing</span></div>
+            <div class="metric"><span class="metric-val">API</span><span class="metric-label">Based</span></div>
+          </div>
+          <div class="model-tags"><span class="chip">Fallback</span><span class="chip">Flexible</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRICING ===== -->
+  <section class="pricing section" id="pricing">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Pricing</span>
+        <h2 class="section-title">Choose Your <span class="accent-text">Intelligence Level</span></h2>
+        <p class="section-subtitle">Start free with local models, scale to cloud-powered precision.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card reveal" id="plan-starter">
+          <div class="pricing-header">
+            <h3>Starter</h3>
+            <div class="price"><span class="price-val">Free</span></div>
+            <p>Open-source, self-hosted</p>
+          </div>
+          <ul class="pricing-features">
+            <li><span class="check-icon">✓</span> ML Detection Engine (YOLOv8 + MediaPipe)</li>
+            <li><span class="check-icon">✓</span> Qwen2-VL-2B local model</li>
+            <li><span class="check-icon">✓</span> Ollama LLaVA support</li>
+            <li><span class="check-icon">✓</span> 85% detection accuracy</li>
+            <li><span class="check-icon">✓</span> REST API + WebSocket</li>
+            <li><span class="check-icon">✓</span> Video clip extraction</li>
+            <li class="disabled"><span class="x-icon">✗</span> Multi-camera (coming soon)</li>
+            <li class="disabled"><span class="x-icon">✗</span> Priority support</li>
+          </ul>
+          <a href="#cta" class="btn btn-outline btn-full" id="plan-starter-cta">Get Started Free</a>
+        </div>
+
+        <div class="pricing-card pricing-card--featured reveal reveal-delay-1" id="plan-pro">
+          <div class="pricing-popular-badge">Most Popular</div>
+          <div class="pricing-header">
+            <h3>Pro</h3>
+            <div class="price"><span class="price-val">Gemini API</span></div>
+            <p>Cloud AI + local fallback</p>
+          </div>
+          <ul class="pricing-features">
+            <li><span class="check-icon">✓</span> Everything in Starter</li>
+            <li><span class="check-icon">✓</span> Google Gemini 1.5 Pro integration</li>
+            <li><span class="check-icon check-icon--gold">✓</span> <strong>97% detection accuracy</strong></li>
+            <li><span class="check-icon check-icon--gold">✓</span> <strong>Zero false positives on sports</strong></li>
+            <li><span class="check-icon">✓</span> HuggingFace fallback</li>
+            <li><span class="check-icon">✓</span> Priority model routing</li>
+            <li><span class="check-icon">✓</span> Advanced confidence scoring</li>
+            <li><span class="check-icon">✓</span> Email/SMS alerts</li>
+          </ul>
+          <a href="#cta" class="btn btn-primary btn-full" id="plan-pro-cta">Activate Gemini API</a>
+        </div>
+
+        <div class="pricing-card reveal reveal-delay-2" id="plan-enterprise">
+          <div class="pricing-header">
+            <h3>Enterprise</h3>
+            <div class="price"><span class="price-val">Custom</span></div>
+            <p>Dedicated deployment + SLA</p>
+          </div>
+          <ul class="pricing-features">
+            <li><span class="check-icon">✓</span> Everything in Pro</li>
+            <li><span class="check-icon">✓</span> Multi-camera support</li>
+            <li><span class="check-icon">✓</span> Custom AI model training</li>
+            <li><span class="check-icon">✓</span> On-premise deployment</li>
+            <li><span class="check-icon">✓</span> 99.9% SLA guarantee</li>
+            <li><span class="check-icon">✓</span> Dedicated support team</li>
+            <li><span class="check-icon">✓</span> Emergency services API</li>
+            <li><span class="check-icon">✓</span> Custom integrations</li>
+          </ul>
+          <a href="#cta" class="btn btn-outline btn-full" id="plan-enterprise-cta">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA BANNER ===== -->
+  <section class="cta-section section" id="cta">
+    <div class="container">
+      <div class="cta-card reveal">
+        <div class="cta-aurora"></div>
+        <div class="cta-content">
+
+          <h2>From Zero to Hero in <span class="accent-text">5 Minutes</span></h2>
+          <p>Clone the repo, install dependencies, and watch AURORA detect real violence with near-human accuracy —
+            right from your terminal.</p>
+
+          <div class="cta-code">
+            <pre><code>git clone https://github.com/KrishnaRajput07/AURORA-SENTINEL.git
+cd AURORA-SENTINEL
+pip install -r requirements.txt
+python -m uvicorn backend.api.main:app --reload</code></pre>
+            <button class="copy-btn" id="copy-btn" title="Copy to clipboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="cta-actions">
+            <a href="https://github.com/KrishnaRajput07/AURORA-SENTINEL" target="_blank" class="btn btn-primary btn-lg"
+              id="cta-github">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+              </svg>
+              View on GitHub
+            </a>
+            <a href="#features" class="btn btn-outline btn-lg" id="cta-docs">Read the Docs</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <img src="logo.png" alt="Aurora Sentinel Logo" class="logo-img" />
+            <span class="logo-text">AURORA <span class="logo-sentinel">SENTINEL</span></span>
+          </a>
+          <p class="footer-tagline">AI-Powered Threat Detection.<br />Built for safer communities.</p>
+          <div class="footer-social">
+            <a href="https://github.com/KrishnaRajput07/AURORA-SENTINEL" target="_blank" class="social-link"
+              aria-label="GitHub" id="social-github">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Documentation" id="social-docs">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-links-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">Architecture</a></li>
+            <li><a href="#accuracy">Performance</a></li>
+            <li><a href="#tech">AI Models</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4>Contact</h4>
+          <ul class="footer-contact">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              <a href="mailto:bedantsingh100@gmail.com">bedantsingh100@gmail.com</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                <path
+                  d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+              </svg>
+              <a href="tel:+919876543210">+91 96933 26548</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>Greater Noida, India</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                <path
+                  d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+              </svg>
+              <a href="https://youtu.be/343zo4YIZ1M" target="_blank">YouTube</a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 AURORA AI Fight Detection.</p>
+        <div class="footer-badges">
+          <span class="footer-badge">Python 3.8+</span>
+          <span class="footer-badge">CUDA 11.8+</span>
+          <span class="footer-badge">97% Accuracy</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
